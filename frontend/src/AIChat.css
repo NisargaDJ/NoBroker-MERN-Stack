@@ -1,0 +1,1223 @@
+
+/* =========================================
+   AI Assistant - Property Cards and Navigation
+   ========================================= */
+
+.nb-ai-message-body {
+  flex: 1;
+  min-width: 0;
+  max-width: calc(100% - 26px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nb-ai-message-body .nb-ai-bubble {
+  max-width: 100%;
+  width: fit-content;
+}
+
+.nb-ai-message.user .nb-ai-message-body {
+  flex: 0 1 auto;
+  max-width: 88%;
+  align-items: flex-end;
+}
+
+/* Property search results */
+
+.nb-ai-property-results {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.nb-ai-property-card {
+  width: 100%;
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+/* Actual property photos */
+
+.nb-ai-property-photo {
+  position: relative;
+  width: 100%;
+  height: 145px;
+  overflow: hidden;
+  background: #f3f3f3;
+}
+
+.nb-ai-property-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Photo navigation controls */
+
+.nb-ai-photo-controls {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nb-ai-photo-controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #ffffff;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.nb-ai-photo-controls button:hover {
+  background: rgba(0, 0, 0, 0.85);
+}
+
+.nb-ai-photo-controls span {
+  padding: 3px 9px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #ffffff;
+  font-size: 10px;
+}
+
+/* When property photo is unavailable */
+
+.nb-ai-no-image {
+  width: 100%;
+  height: 110px;
+  background: #f3f5f5;
+  color: #888888;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 11px;
+}
+
+/* Property information */
+
+.nb-ai-property-content {
+  padding: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nb-ai-property-title {
+  color: #222222;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.nb-ai-property-location {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  color: #666666;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.nb-ai-property-location svg {
+  flex-shrink: 0;
+  color: #009587;
+  margin-top: 2px;
+}
+
+/* Property price */
+
+.nb-ai-property-price {
+  color: #009587;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.nb-ai-property-price small {
+  font-size: 10px;
+  font-weight: 500;
+  color: #777777;
+}
+
+/* Property features */
+
+.nb-ai-property-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.nb-ai-property-tags span {
+  background: #f0f5f4;
+  color: #42615b;
+  border: 1px solid #e2ebe9;
+  padding: 4px 7px;
+  border-radius: 4px;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+/* View Property button */
+
+.nb-ai-view-property {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 8px;
+  border: none;
+  border-radius: 6px;
+  background: #ff3055;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.nb-ai-view-property:hover {
+  background: #e82d47;
+}
+
+/* Website navigation buttons */
+
+.nb-ai-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+}
+
+.nb-ai-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 12px;
+  background: #e2f5ef;
+  color: #006d60;
+  border: 1px solid #c7e7dd;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.nb-ai-nav-link:hover {
+  background: #ccece2;
+}
+
+.nb-ai-nav-link svg {
+  flex-shrink: 0;
+}
+
+/* Keyboard accessibility */
+
+.nb-ai-view-property:focus-visible,
+.nb-ai-nav-link:focus-visible,
+.nb-ai-photo-controls button:focus-visible {
+  outline: 2px solid #009587;
+  outline-offset: 2px;
+}
+
+/* Chat input placeholder */
+
+.nb-ai-form input::placeholder {
+  color: #888888;
+  font-size: 11px;
+}
+
+/* Chat scrollbar */
+
+.nb-ai-messages {
+  scrollbar-width: thin;
+  scrollbar-color: #cccccc transparent;
+}
+
+.nb-ai-messages::-webkit-scrollbar {
+  width: 5px;
+}
+
+.nb-ai-messages::-webkit-scrollbar-thumb {
+  background: #cccccc;
+  border-radius: 10px;
+}
+
+/* Mobile responsive property cards */
+
+@media (max-width: 768px) {
+  .nb-ai-property-photo {
+    height: 130px;
+  }
+
+  .nb-ai-property-content {
+    padding: 10px;
+  }
+
+  .nb-ai-property-price {
+    font-size: 16px;
+  }
+
+  .nb-ai-property-title {
+    font-size: 12px;
+  }
+
+  .nb-ai-nav-link {
+    font-size: 11px;
+  }
+}
+
+/* Fix AI chatbot visibility */
+
+.nb-ai-widget {
+  position: fixed !important;
+  right: 34px !important;
+  bottom: 48px !important;
+  z-index: 2147483647 !important;
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.nb-ai-launcher {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 50px !important;
+  height: 50px !important;
+  min-width: 50px !important;
+  min-height: 50px !important;
+  background: #ff3055 !important;
+  border-radius: 50% !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.nb-ai-help {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Fix AI chatbot visibility */
+
+.nb-ai-widget {
+  position: fixed !important;
+  right: 34px !important;
+  bottom: 48px !important;
+  z-index: 2147483647 !important;
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.nb-ai-launcher {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 50px !important;
+  height: 50px !important;
+  min-width: 50px !important;
+  min-height: 50px !important;
+  background: #ff3055 !important;
+  border-radius: 50% !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.nb-ai-help {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+
+
+/* Restore original AI chatbot design */
+
+.nb-ai-widget {
+  position: fixed !important;
+  right: 34px !important;
+  bottom: 48px !important;
+  z-index: 2147483647 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  gap: 12px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  font-family: Arial, sans-serif;
+}
+
+.nb-ai-widget * {
+  box-sizing: border-box;
+}
+
+/* Pink chatbot logo */
+
+.nb-ai-launcher {
+  width: 50px !important;
+  height: 50px !important;
+  min-width: 50px !important;
+  min-height: 50px !important;
+  padding: 0 !important;
+  border: none !important;
+  outline: none;
+  border-radius: 50% !important;
+  background: #ff3055 !important;
+  color: #ffffff !important;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.nb-ai-launcher svg {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+/* Mint green Need a help banner */
+
+.nb-ai-help {
+  position: absolute !important;
+  right: 62px !important;
+  bottom: 10px !important;
+  width: max-content !important;
+  height: auto !important;
+  white-space: nowrap;
+  background: #e2f5ef !important;
+  color: #006d60 !important;
+  padding: 8px 12px !important;
+  border: none !important;
+  border-radius: 7px !important;
+  font-size: 12px !important;
+  font-weight: 600;
+  font-family: Arial, sans-serif;
+  line-height: 1.4;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.nb-ai-help::after {
+  content: "";
+  position: absolute;
+  right: -7px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-left: 8px solid #e2f5ef;
+}
+
+/* Chat popup */
+
+.nb-ai-window {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  width: 320px !important;
+  height: 410px !important;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 200px);
+  background: #ffffff !important;
+  border: 1px solid #e4e4e4;
+  border-radius: 12px;
+  overflow: hidden !important;
+  box-shadow: 0 8px 35px rgba(0, 0, 0, 0.18);
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Chat header */
+
+.nb-ai-header {
+  display: flex !important;
+  align-items: center;
+  gap: 9px;
+  background: #009587 !important;
+  color: #ffffff !important;
+  padding: 12px;
+  flex-shrink: 0;
+}
+
+.nb-ai-header > svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.nb-ai-heading {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 3px;
+}
+
+.nb-ai-heading strong {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nb-ai-heading small {
+  color: #ffffff;
+  font-size: 11px;
+  opacity: 0.9;
+}
+
+.nb-ai-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent !important;
+  color: #ffffff !important;
+  border: none !important;
+  padding: 4px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Scrollable chat messages */
+
+.nb-ai-messages {
+  display: flex !important;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto !important;
+  overflow-x: hidden;
+  padding: 12px;
+  gap: 10px;
+  background: #fafafa;
+}
+
+.nb-ai-message {
+  display: flex !important;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  flex-shrink: 0;
+}
+
+.nb-ai-message.assistant {
+  justify-content: flex-start;
+}
+
+.nb-ai-message.assistant > svg {
+  color: #009587;
+  flex-shrink: 0;
+  margin-top: 8px;
+}
+
+.nb-ai-message.user {
+  justify-content: flex-end;
+}
+
+.nb-ai-bubble {
+  padding: 9px 11px;
+  border-radius: 12px;
+  max-width: 100%;
+  width: fit-content;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.nb-ai-message.assistant .nb-ai-bubble {
+  background: #eeeeee;
+  color: #333333;
+  border-top-left-radius: 3px;
+}
+
+.nb-ai-message.user .nb-ai-bubble {
+  background: #d9f3ed;
+  color: #222222;
+  border-top-right-radius: 3px;
+}
+
+/* Chat input and send button */
+
+.nb-ai-form {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px !important;
+  margin: 0 !important;
+  background: #ffffff;
+  border-top: 1px solid #e5e5e5;
+  flex-shrink: 0;
+}
+
+.nb-ai-form input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 40px;
+  padding: 10px;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  outline: none;
+  font-size: 12px;
+  color: #222222;
+  background: #ffffff;
+}
+
+.nb-ai-form input:focus {
+  border-color: #009587;
+}
+
+.nb-ai-form button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none !important;
+  border-radius: 8px;
+  background: #ff3055 !important;
+  color: #ffffff !important;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.nb-ai-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.nb-ai-disclaimer {
+  padding: 0 10px 10px;
+  background: #ffffff;
+  color: #777777;
+  font-size: 10px;
+  text-align: center;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
+.nb-ai-error {
+  color: #c62828;
+  font-size: 12px;
+  margin: 0;
+}
+
+.nb-ai-widget button:focus-visible {
+  outline: 2px solid #009587;
+  outline-offset: 2px;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 768px) {
+  .nb-ai-widget {
+    right: 16px !important;
+    bottom: 20px !important;
+  }
+
+  .nb-ai-launcher {
+    width: 46px !important;
+    height: 46px !important;
+    min-width: 46px !important;
+    min-height: 46px !important;
+  }
+
+  .nb-ai-help {
+    right: 58px !important;
+    bottom: 8px !important;
+  }
+
+  .nb-ai-window {
+    max-width: calc(100vw - 32px);
+    max-height: calc(100dvh - 110px);
+  }
+}
+
+
+/* =========================================
+   NoBroker Support - Large Chat Panel
+   ========================================= */
+
+.nb-ai-widget:has(.nb-ai-window) {
+  right: 16px !important;
+  bottom: 0 !important;
+}
+
+/* Large right-side chat panel */
+
+.nb-ai-window {
+  width: 450px !important;
+  height: 94dvh !important;
+  max-height: calc(100dvh - 45px) !important;
+  max-width: calc(100vw - 16px) !important;
+  border: none !important;
+  border-radius: 8px 8px 0 0 !important;
+  background: #ffffff !important;
+  box-shadow: -4px 0 25px rgba(0, 0, 0, 0.12);
+}
+
+/* Hide floating logo when chat is open */
+
+.nb-ai-widget:has(.nb-ai-window) .nb-ai-launcher {
+  display: none !important;
+}
+
+/* White support header */
+
+.nb-ai-header {
+  min-height: 78px;
+  padding: 18px 22px !important;
+  background: #ffffff !important;
+  color: #292929 !important;
+  border-bottom: 1px solid #eeeeee;
+  gap: 14px;
+}
+
+.nb-ai-heading strong {
+  color: #292929 !important;
+  font-size: 20px !important;
+  font-weight: 600;
+}
+
+.nb-ai-heading small {
+  color: #777777 !important;
+  font-size: 12px !important;
+}
+
+.nb-ai-close {
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #d47b7b !important;
+  color: #ffffff !important;
+  padding: 5px !important;
+}
+
+.nb-ai-close svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* NoBroker logo */
+
+.nb-ai-brand-logo {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #ff3055;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.nb-ai-brand-logo::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 12px;
+  height: 12px;
+  background: #8ac943;
+  border: 2px solid white;
+  border-radius: 50%;
+}
+
+/* Expand button */
+
+.nb-ai-expand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent !important;
+  color: #333333 !important;
+  border: none !important;
+  padding: 5px;
+  cursor: pointer;
+}
+
+.nb-ai-window.expanded {
+  width: 650px !important;
+}
+
+/* Chat background */
+
+.nb-ai-messages {
+  padding: 20px 17px !important;
+  background: #f6f3f1 !important;
+  gap: 24px !important;
+}
+
+/* Safety notification */
+
+.nb-ai-notice {
+  background: #f5efda;
+  color: #756e59;
+  padding: 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.nb-ai-notice svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* Chat messages */
+
+.nb-ai-message {
+  gap: 12px !important;
+  font-size: 15px !important;
+}
+
+.nb-ai-message-body {
+  max-width: calc(100% - 42px);
+  min-width: 0;
+}
+
+.nb-ai-bubble {
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+  padding: 13px 15px !important;
+  border-radius: 10px !important;
+  max-width: 100% !important;
+}
+
+.nb-ai-message.assistant .nb-ai-bubble {
+  background: #ffffff !important;
+  color: #222222 !important;
+  border-top-left-radius: 2px !important;
+}
+
+.nb-ai-message.user .nb-ai-bubble {
+  background: #dcf4e9 !important;
+  color: #222222 !important;
+}
+
+.nb-ai-avatar {
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  background: #ff3055;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.nb-ai-sender {
+  color: #e84b60;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.nb-ai-time {
+  display: block;
+  color: #999999;
+  font-size: 11px;
+  text-align: right;
+  margin-top: 7px;
+}
+
+/* Rounded message typing area */
+
+.nb-ai-form {
+  position: relative;
+  width: auto !important;
+  min-height: 58px;
+  margin: 18px 20px 8px !important;
+  padding: 7px 12px !important;
+  border: 2px solid #eeeeee !important;
+  border-radius: 35px !important;
+  background: #ffffff !important;
+  gap: 6px;
+}
+
+.nb-ai-form input {
+  height: 42px !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  font-size: 16px !important;
+  padding: 8px !important;
+}
+
+.nb-ai-form input::placeholder {
+  color: #999ca5 !important;
+  font-size: 16px !important;
+}
+
+/* Paperclip attachment button */
+
+.nb-ai-form .nb-ai-attach {
+  background: transparent !important;
+  color: #999999 !important;
+  width: 32px;
+  height: 36px;
+  border: none !important;
+  cursor: pointer;
+}
+
+.nb-ai-form .nb-ai-attach:hover {
+  color: #ff3055 !important;
+}
+
+/* Send button */
+
+.nb-ai-form .nb-ai-send {
+  width: 34px;
+  height: 34px;
+  border-radius: 50% !important;
+  background: #ff3055 !important;
+  color: #ffffff !important;
+}
+
+/* Attachment menu */
+
+.nb-ai-attachment-menu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 12px);
+  width: 100%;
+  padding: 20px 10px;
+  display: flex;
+  justify-content: space-around;
+  background: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 14px;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.10);
+  z-index: 10;
+}
+
+.nb-ai-attachment-menu button {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: auto !important;
+  height: auto !important;
+  background: transparent !important;
+  color: #444444 !important;
+  gap: 9px;
+  font-size: 12px;
+}
+
+.nb-ai-attachment-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nb-ai-document {
+  background: #8257d5;
+}
+
+.nb-ai-gallery {
+  background: #d84b91;
+}
+
+.nb-ai-camera {
+  background: #009587;
+}
+
+/* Selected attachment preview */
+
+.nb-ai-attachment-preview {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 20px 0;
+  padding: 10px;
+  background: #f5f5f5;
+  border: 1px solid #eeeeee;
+  border-radius: 8px;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.nb-ai-attachment-preview img {
+  width: 55px;
+  height: 55px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.nb-ai-attachment-preview span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.nb-ai-attachment-preview button {
+  background: transparent !important;
+  color: #666666 !important;
+  border: none !important;
+  cursor: pointer;
+}
+
+/* Larger property photos */
+
+.nb-ai-property-photo {
+  height: 190px;
+}
+
+.nb-ai-property-title {
+  font-size: 15px;
+}
+
+.nb-ai-property-location {
+  font-size: 13px;
+}
+
+.nb-ai-property-tags span {
+  font-size: 11px;
+}
+
+.nb-ai-disclaimer {
+  font-size: 10px;
+  padding: 4px 10px 10px;
+}
+
+/* Mobile responsive chat */
+
+@media (max-width: 768px) {
+  .nb-ai-widget:has(.nb-ai-window) {
+    right: 0 !important;
+    bottom: 0 !important;
+  }
+
+  .nb-ai-window,
+  .nb-ai-window.expanded {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    border-radius: 0 !important;
+  }
+
+  .nb-ai-header {
+    min-height: 65px;
+    padding: 12px 16px !important;
+  }
+
+  .nb-ai-heading strong {
+    font-size: 17px !important;
+  }
+
+  .nb-ai-form {
+    margin: 12px !important;
+  }
+
+  .nb-ai-form input,
+  .nb-ai-form input::placeholder {
+    font-size: 16px !important;
+  }
+
+  .nb-ai-expand {
+    display: none !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .nb-ai-window {
+    width: 350px !important;
+  }
+
+  .nb-ai-widget:has(.nb-ai-window) {
+    right: 5px !important;
+    bottom: 0 !important;
+  }
+
+  .nb-ai-window.expanded {
+    width: 550px !important;
+  }
+}
+
+.nb-ai-message-group {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.nb-ai-date {
+  align-self: center;
+  background: #eae7e5;
+  color: #777777;
+  padding: 5px 15px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.nb-ai-sender {
+  color: #e84b60;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.nb-ai-time {
+  display: block;
+  text-align: right;
+  color: #999999;
+  font-size: 10px;
+  font-weight: 400;
+  margin-top: 8px;
+  line-height: 1.4;
+}
+
+/* Original NoBroker chat sizing correction */
+
+@media (min-width: 769px) {
+  .nb-ai-window {
+    width: 350px !important;
+    height: 92dvh !important;
+    max-height: calc(100dvh - 35px) !important;
+  }
+
+  .nb-ai-widget:has(.nb-ai-window) {
+    right: 5px !important;
+    bottom: 0 !important;
+  }
+
+  .nb-ai-header {
+    min-height: 64px !important;
+    padding: 14px 18px !important;
+    gap: 12px !important;
+  }
+
+  .nb-ai-heading strong {
+    font-size: 16px !important;
+    white-space: nowrap !important;
+    font-weight: 600 !important;
+  }
+
+  .nb-ai-brand-logo {
+    width: 30px !important;
+    height: 30px !important;
+  }
+
+  .nb-ai-brand-logo svg {
+    width: 23px !important;
+    height: 23px !important;
+  }
+
+  .nb-ai-close {
+    width: 21px !important;
+    height: 21px !important;
+  }
+
+  .nb-ai-expand svg {
+    width: 16px !important;
+    height: 16px !important;
+  }
+
+  .nb-ai-messages {
+    padding: 15px 14px !important;
+    gap: 18px !important;
+  }
+
+  .nb-ai-notice {
+    font-size: 11px !important;
+    padding: 12px !important;
+    line-height: 1.6 !important;
+  }
+
+  .nb-ai-bubble {
+    font-size: 13px !important;
+    padding: 10px 12px !important;
+    line-height: 1.5 !important;
+  }
+
+  .nb-ai-avatar {
+    width: 23px !important;
+    height: 23px !important;
+  }
+
+  .nb-ai-avatar svg {
+    width: 17px !important;
+    height: 17px !important;
+  }
+
+  .nb-ai-sender {
+    font-size: 10px !important;
+  }
+
+  .nb-ai-time {
+    font-size: 10px !important;
+  }
+
+  .nb-ai-date {
+    font-size: 10px !important;
+  }
+
+  .nb-ai-form {
+    min-height: 49px !important;
+    margin: 15px 18px 8px !important;
+    padding: 3px 10px !important;
+  }
+
+  .nb-ai-form input {
+    height: 37px !important;
+    font-size: 15px !important;
+  }
+
+  .nb-ai-form input::placeholder {
+    font-size: 15px !important;
+  }
+
+  .nb-ai-attach svg {
+    width: 21px !important;
+    height: 21px !important;
+  }
+
+  .nb-ai-window.expanded {
+    width: 550px !important;
+  }
+}

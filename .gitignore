@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Build files
+dist/
+build/
+
+# User uploads
+backend/uploads/
+
+# Private keys and credentials
+*.pem
+*.ppk
+*.key
+.aws/
+credentials.json
+
+# Log files
+*.log
+logs/
+
+# Editor files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Cache files
+.cache/
+.vite/
+coverage/
+
+# Local development and database maintenance scripts
+backend/addCommercialRentProperty.js
+backend/checkPropertyCounts.js
+backend/checkPropertyTypes.js
+backend/fixTransactionIndex.js

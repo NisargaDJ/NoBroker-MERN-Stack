@@ -1,0 +1,432 @@
+/* ================= SUBSCRIPTION PAGE ================= */
+
+.subscription-page {
+  width: 100%;
+  min-height: calc(100vh - 90px);
+  background: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #333;
+  padding: 12px 20px 30px;
+  box-sizing: border-box;
+}
+
+.subscription-page *,
+.subscription-page *::before,
+.subscription-page *::after {
+  box-sizing: border-box;
+}
+
+/* Four plan columns */
+
+.subscription-plans-container {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+/* Individual plan */
+
+.subscription-plan-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 700px;
+  border: 1px solid var(--plan-color);
+  background: #fff;
+}
+
+/* Plan header */
+
+.subscription-plan-header {
+  min-height: 82px;
+  background: var(--plan-color);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 12px 14px;
+}
+
+.subscription-plan-name {
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.3;
+  flex: 1;
+  min-width: 0;
+}
+
+.subscription-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+  line-height: 1.2;
+}
+
+.subscription-old-price {
+  font-size: 17px;
+  font-weight: 600;
+  opacity: 0.55;
+  text-decoration: line-through;
+  white-space: nowrap;
+}
+
+.subscription-new-price {
+  font-size: 27px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.subscription-gst {
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 3px;
+}
+
+/* Field assistance badge */
+
+.subscription-plan-badge {
+  position: absolute;
+  top: -13px;
+  left: 10px;
+  z-index: 2;
+  background: #a4e67c;
+  color: #648b46;
+  padding: 7px 15px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Plan content */
+
+.subscription-plan-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.subscription-plan-heading {
+  font-size: 18px;
+  line-height: 1.45;
+  padding: 10px;
+  color: var(--plan-color);
+  min-height: 65px;
+  font-weight: 500;
+}
+
+/* Relationship manager information */
+
+.subscription-manager-section {
+  display: grid;
+  grid-template-columns: 75px minmax(0, 1fr);
+  gap: 8px;
+  padding: 10px 12px;
+  align-items: start;
+}
+
+.subscription-manager-avatar {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: #e8f2f4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 37px;
+  margin-top: 15px;
+}
+
+.subscription-manager-content {
+  min-width: 0;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.subscription-manager-content strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.subscription-manager-content ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.subscription-manager-content li {
+  padding-left: 2px;
+  margin-bottom: 7px;
+}
+
+/* Features */
+
+.subscription-features {
+  padding: 5px 18px 10px;
+  margin-top: auto;
+}
+
+.subscription-feature {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.subscription-feature-label {
+  font-weight: 600;
+  min-width: 0;
+}
+
+.subscription-feature-value {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 30px;
+  flex-shrink: 0;
+  font-weight: 600;
+}
+
+.subscription-check {
+  color: #00a783;
+  stroke-width: 2;
+}
+
+.subscription-cross {
+  color: #999;
+  stroke-width: 2;
+}
+
+/* Subscribe button */
+
+.subscription-plan-footer {
+  padding: 18px 10px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: auto;
+}
+
+.subscription-button {
+  width: 145px;
+  max-width: 90%;
+  height: 48px;
+  background: var(--plan-color);
+  color: #fff;
+  border: none;
+  border-radius: 2px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.subscription-button:hover {
+  opacity: 0.88;
+}
+
+.subscription-button:active {
+  transform: scale(0.98);
+}
+
+/* ================= TABLET ================= */
+
+@media (max-width: 1200px) {
+  .subscription-plans-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .subscription-plan-card {
+    min-height: 650px;
+  }
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 650px) {
+  .subscription-page {
+    padding: 10px;
+  }
+
+  .subscription-plans-container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .subscription-plan-card {
+    min-height: 580px;
+  }
+
+  .subscription-plan-header {
+    min-height: 75px;
+    padding: 10px;
+  }
+
+  .subscription-plan-name {
+    font-size: 18px;
+  }
+
+  .subscription-new-price {
+    font-size: 23px;
+  }
+
+  .subscription-plan-heading {
+    font-size: 17px;
+  }
+}/* Subscription-only reference layout */
+.nb-subscription-sizing > .navbar {height:64px;padding:0 24px 0 14px;}
+.nb-subscription-sizing .nobroker-logo-image {width:150px;height:38px;}
+.nb-subscription-sizing .nav-actions {gap:20px;}
+.nb-subscription-sizing > .main-content {padding:0!important; margin:0!important;max-width:none!important;width:100%;}
+.subscription-coin {display:flex;flex-direction:column;align-items:center;line-height:1;gap:2px;}
+.subscription-coin small {background:#009587;color:white;border-radius:3px;padding:3px 6px;font-weight:600;}
+.subscription-coin b {border:2px solid #e6a11b;background:#ffc449;color:white;border-radius:50%;width:23px;height:23px;display:grid;place-items:center;box-shadow:inset 0 0 0 2px #ffe49a;}
+.subscription-bell {color:#999;display:flex;align-items:center;border-left:1px solid #eee;padding-left:12px;}
+.nb-subscription-sizing .nb-user-avatar {background:white;border:1px solid #9298a4;width:36px;height:36px;display:grid;place-items:center;}
+.subscription-page {padding:22px 22px 30px;}
+.subscription-plans-container {gap:22px;}
+.subscription-plan-card {min-height:680px;}
+.subscription-plan-header {min-height:60px;padding:8px 14px;}
+.subscription-plan-name {font-size:18px;}
+.subscription-price {display:grid;grid-template-columns:auto auto;align-items:center;gap:3px 6px;}
+.subscription-old-price {font-size:17px;}
+.subscription-new-price {font-size:22px;}
+.subscription-gst {grid-column:1/-1;text-align:right;font-size:12px;}
+.subscription-plan-heading {min-height:0;padding:5px 11px 14px;font-size:16px;font-weight:600;}
+.subscription-manager-section {grid-template-columns:64px minmax(0,1fr);align-items:center;padding:5px 20px;gap:8px;}
+.subscription-manager-avatar {width:52px;height:52px;margin:0;}
+.subscription-manager-content {font-size:14px;line-height:1.5;}
+.subscription-manager-content strong {font-size:15px;}
+.subscription-manager-content li {margin-bottom:5px;}
+.subscription-features {margin-top:0;padding:4px 26px 10px;}
+.subscription-feature {min-height:32px;font-size:14px;}
+.subscription-feature-label {font-weight:500;}
+.subscription-plan-footer {padding:14px;}
+.subscription-button {height:36px;width:120px;font-size:14px;}
+.subscription-validity {text-align:center;font-size:13px;line-height:2;margin:26px 0 60px;color:#555;}
+.subscription-validity span,.subscription-validity h3 a {color:#a52649;}
+.subscription-validity a {color:#888;text-decoration:none;}
+.subscription-validity h3 {font-size:17px;font-weight:500;margin:8px;}
+.subscription-page h2 {font-size:20px;font-weight:400;text-align:center;margin:0 0 30px;}
+.subscription-roadmap {max-width:1050px;margin:0 auto 65px;}
+.subscription-road-step {display:flex;align-items:center;gap:65px;min-height:225px;position:relative;padding:15px 8%;}
+.subscription-road-step:nth-of-type(even) {flex-direction:row-reverse;}
+.subscription-road-step:not(:last-child)::after {content:"";position:absolute;bottom:0;left:22%;right:22%;border-bottom:2px dotted #a52b50;}
+.subscription-road-step img {width:190px;height:190px;object-fit:contain;flex-shrink:0;}
+.subscription-road-step div {max-width:340px;font-size:15px;line-height:1.6;}
+.subscription-road-step strong {color:#a52b50;font-weight:500;font-size:17px;}
+.subscription-road-step:nth-of-type(even) strong,.subscription-road-step:last-child strong {color:#008f82;}
+.subscription-road-step p {margin:0;}
+.subscription-reviews {margin:0 auto 55px;max-width:1200px;}
+.subscription-reviews>div {display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.subscription-reviews article {background:#f3f3f3;padding:22px;min-height:155px;font-size:14px;line-height:1.6;}
+.subscription-stars {color:#009587;}
+.subscription-faq {max-width:1100px;margin:0 auto 50px;}
+.subscription-faq details {border-bottom:1px solid #eee;padding:18px 0;font-size:14px;}
+.subscription-faq summary {cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;}
+.subscription-faq summary::-webkit-details-marker {display:none;}
+.subscription-faq summary::after {content:'+';font-size:20px;}
+.subscription-faq details[open] summary::after {content:'−';}
+.subscription-faq details p {color:#666;line-height:1.6;}
+@media(max-width:1200px){.subscription-plans-container{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:650px){.subscription-plans-container,.subscription-reviews>div{grid-template-columns:1fr;}.subscription-road-step,.subscription-road-step:nth-of-type(even){flex-direction:column;gap:12px;text-align:center;}.subscription-plan-card{min-height:0;}.subscription-page{padding:18px 10px;}}
+
+/* Reference-aligned subscription sections; scoped to this page. */
+.subscription-page .subscription-validity {margin-bottom:90px;}
+.subscription-page .subscription-validity h3 {font-size:20px;font-weight:600;}
+.subscription-page h2 {font-size:24px;margin-bottom:30px;}
+.subscription-page .subscription-roadmap {width:74%;max-width:1120px;margin:0 auto 100px;}
+.subscription-page .subscription-road-step {--art:clamp(170px,18vw,245px);display:grid;grid-template-columns:var(--art) 1fr var(--art);gap:0;min-height:0;padding:0;margin-bottom:80px;align-items:center;}
+.subscription-page .subscription-road-step img {grid-column:1;grid-row:1;width:var(--art);height:var(--art);object-fit:contain;position:relative;z-index:1;}
+.subscription-page .subscription-road-step div {grid-column:2;grid-row:1;max-width:440px;margin-left:70px;font-size:18px;line-height:1.6;}
+.subscription-page .subscription-road-step:nth-of-type(even) img {grid-column:3;}
+.subscription-page .subscription-road-step:nth-of-type(even) div {margin-left:30px;margin-right:20px;}
+.subscription-page .subscription-road-step strong {font-size:20px;color:#b51b28;font-weight:400;}
+.subscription-page .subscription-road-step:nth-of-type(2) strong,.subscription-page .subscription-road-step:nth-of-type(5) strong {color:#009587;}
+.subscription-page .subscription-road-step:nth-of-type(4) strong {font-size:18px;}
+.subscription-page .subscription-road-step strong span {color:#333;}
+.subscription-page .subscription-road-step:not(:last-child)::after {left:calc(var(--art)/2);right:calc(var(--art)/2);bottom:-40px;height:40px;border:0;border-left:2px dotted #d81b50;border-bottom:2px dotted #d81b50;}
+.subscription-page .subscription-road-step:not(:last-child)::before {content:"";position:absolute;right:calc(var(--art)/2);bottom:-80px;height:40px;border-right:2px dotted #d81b50;}
+.subscription-page .subscription-road-step:nth-of-type(even)::after {border-left:0;border-right:2px dotted #d81b50;}
+.subscription-page .subscription-road-step:nth-of-type(even)::before {right:auto;left:calc(var(--art)/2);border-right:0;border-left:2px dotted #d81b50;}
+.subscription-page .subscription-road-step:last-child {margin-bottom:0;}
+.subscription-page .subscription-reviews {width:94%;max-width:none;margin-bottom:75px;}
+.subscription-page .subscription-reviews>div {gap:3.4%;}
+.subscription-page .subscription-reviews article {min-height:235px;background:#f1f1f1;padding:20px;font-size:15px;}
+.subscription-page .subscription-reviews header {display:flex;align-items:center;gap:10px;margin-bottom:22px;}
+.subscription-page .subscription-review-avatar {display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#dce6e4;color:#526763;}
+.subscription-page .subscription-stars {font-size:19px;line-height:1.2;}
+.subscription-page .subscription-faq {width:86%;max-width:none;}
+@media(max-width:850px){.subscription-page .subscription-roadmap{width:94%;}.subscription-page .subscription-road-step{--art:140px;grid-template-columns:var(--art) 1fr var(--art);}.subscription-page .subscription-road-step div{margin-left:12px;font-size:15px;}.subscription-page .subscription-road-step strong{font-size:16px;}}
+@media(max-width:650px){.subscription-page .subscription-road-step{display:flex;flex-direction:column;gap:12px;margin-bottom:36px;}.subscription-page .subscription-road-step div,.subscription-page .subscription-road-step:nth-of-type(even) div{margin:0;}.subscription-page .subscription-road-step::before,.subscription-page .subscription-road-step::after{display:none;}.subscription-page .subscription-reviews>div{gap:15px;}}
+
+
+/* Match the existing homepage footer sizing, on subscription only. */
+.nb-subscription-sizing .nb-home-bottom .nb-directory-tab {min-height:65px;padding:10px 8px;font-size:14px;}
+.nb-subscription-sizing .nb-home-bottom .nb-directory-content {padding:25px 2% 20px;}
+.nb-subscription-sizing .nb-home-bottom .nb-property-directory-grid {column-gap:20px;}
+.nb-subscription-sizing .nb-home-bottom .nb-directory-group {margin-bottom:22px;}
+.nb-subscription-sizing .nb-home-bottom .nb-directory-group h3 {font-size:14px;margin-bottom:12px;}
+.nb-subscription-sizing .nb-home-bottom .nb-directory-links {gap:6px;}
+.nb-subscription-sizing .nb-home-bottom .nb-directory-links a {font-size:12px;line-height:1.5;}
+.nb-subscription-sizing .nb-home-bottom .nb-services-directory > h2 {font-size:20px;}
+.nb-subscription-sizing .nb-home-bottom .nb-services-column > h3 {font-size:16px;}
+.nb-subscription-sizing .nb-home-bottom .nb-service-boxes a {font-size:12px;min-height:28px;padding:6px 9px;}
+.nb-subscription-sizing .nb-footer-actions {padding:25px 5%;}
+.nb-subscription-sizing .nb-footer-action h3 {font-size:18px;}
+.nb-subscription-sizing .nb-footer-action p {font-size:14px;margin-bottom:14px;}
+.nb-subscription-sizing .nb-footer-action button {font-size:13px;min-width:110px;padding:8px 14px;}
+.nb-subscription-sizing .nb-footer-links {gap:24px;padding:25px 15px;}
+.nb-subscription-sizing .nb-footer-links a {font-size:15px;}
+.nb-subscription-sizing .nb-footer-divider {width:min(65%,900px);margin-bottom:25px;}
+.nb-subscription-sizing .nb-store-badge {min-width:0;padding:5px 8px;}
+.nb-subscription-sizing .nb-store-badge-image {width:115px;}
+.nb-subscription-sizing .nb-footer-socials {gap:18px;margin:18px 0;}
+.nb-subscription-sizing .nb-footer-socials a {width:36px;height:36px;font-size:16px;}
+.nb-subscription-sizing .nb-footer-copyright {font-size:13px;padding-bottom:20px;}
+
+/* Compact navbar coin; independent of inherited navbar font sizes. */
+.nb-subscription-sizing .subscription-coin {flex:0 0 32px;width:32px;gap:1px;align-self:center;line-height:1;}
+.nb-subscription-sizing .subscription-coin small {box-sizing:border-box;font-size:10px;line-height:12px;padding:2px 4px;white-space:nowrap;}
+.nb-subscription-sizing .subscription-coin b {box-sizing:border-box;width:20px;height:20px;min-width:20px;min-height:20px;font-size:12px;line-height:1;padding:0;margin:0;flex:none;}
+
+
+/* Roadmap only: normal-flow image, independent of global image positioning. */
+.subscription-page .subscription-road-step .subscription-road-art {
+ grid-column:1; grid-row:1; width:var(--art); height:var(--art); margin:0; padding:0;
+ display:flex; align-items:center; justify-content:center; position:relative; overflow:visible;
+ min-width:0; min-height:0; border:0; background:white; z-index:1; box-sizing:border-box;
+}
+.subscription-page .subscription-road-step:nth-of-type(even) .subscription-road-art {grid-column:3;}
+.subscription-page .subscription-road-step .subscription-road-art > img {
+ position:static !important; inset:auto !important; display:block !important;
+ width:100% !important; height:100% !important; max-width:100% !important; max-height:100% !important;
+ object-fit:contain !important; object-position:center !important; margin:0 !important; padding:0 !important;
+ clip-path:none !important; border-radius:0 !important; flex:0 0 auto; transform-origin:center;
+ animation:subscription-art-safe-motion 4s ease-in-out infinite;
+}
+@keyframes subscription-art-safe-motion {0%,100%{transform:scale(.96)}50%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.subscription-page .subscription-road-step .subscription-road-art > img{animation:none;}}
+
+/* Final roadmap: stable artwork and continuous dotted track. */
+.subscription-page .subscription-roadmap {width:74%;max-width:1120px;}
+.subscription-page .subscription-road-step {--art:clamp(210px,19vw,310px);margin-bottom:42px;}
+.subscription-page .subscription-road-step:last-child {margin-bottom:0;}
+.subscription-page .subscription-road-step .subscription-road-art > img {animation:none !important;transform:none !important;transition:none !important;opacity:1 !important;}
+.subscription-page .subscription-road-step:not(:last-child)::after {bottom:-21px;height:21px;border-color:#ff3155;border-width:2px;}
+.subscription-page .subscription-road-step:not(:last-child)::before {bottom:-42px;height:21px;border-color:#ff3155;border-width:2px;}
+.subscription-page .subscription-reviews article {min-height:250px;line-height:1.65;}
+.subscription-page .subscription-demo-review-note {display:block;text-align:center;color:#777;margin-bottom:12px;}
+@media(max-width:850px){.subscription-page .subscription-roadmap{width:94%;}.subscription-page .subscription-road-step{--art:150px;}}
+@media(max-width:650px){.subscription-page .subscription-road-step{--art:220px;margin-bottom:36px;}.subscription-page .subscription-road-step::before,.subscription-page .subscription-road-step::after{display:none;}}
